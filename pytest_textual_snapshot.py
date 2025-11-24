@@ -31,12 +31,12 @@ if TYPE_CHECKING:
 
 
 class SVGImageExtension(SingleFileSnapshotExtension):
-    _file_extension = "svg"
+    file_extension = "svg"
     _write_mode = WriteMode.TEXT
 
-    def _read_snapshot_data_from_location(self, *args, **kwargs) -> Optional["SerializableData"]:
+    def read_snapshot_data_from_location(self, *args, **kwargs) -> Optional["SerializableData"]:
         """Normalize SVG data right after they are loaded from persistent storage."""
-        data = super()._read_snapshot_data_from_location(*args, **kwargs)
+        data = super().read_snapshot_data_from_location(*args, **kwargs)
         if data is not None:
             data = normalize_svg(data)
         return data
